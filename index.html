@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickPulse | صانع الأفكار والعناوين الأسطورية</title>
+    <!-- خط Google Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00ff87; /* أخضر فسفوري أسطوري */
+            --secondary: #60efff; /* أزرق فضائي */
+            --dark-bg: #050508;
+            --card-bg: #0f1016;
+            --accent: #ff0055;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* غلاف جذاب */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem 2rem;
+            background: radial-gradient(circle at top, #111726 0%, var(--dark-bg) 70%);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #8fa0be;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* الحاوية الرئيسية للأدوات */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* تصميم المساحات الإعلانية */
+        .ad-space {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            margin: 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #525f7a;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .ad-space:hover {
+            border-color: var(--secondary);
+            background: rgba(96, 239, 255, 0.02);
+        }
+
+        /* مقاسات الإعلانات */
+        .ad-banner-top {
+            max-width: 728px;
+            height: 90px;
+            margin-bottom: 2.5rem;
+        }
+
+        .ad-banner-middle {
+            width: 100%;
+            height: 100px;
+            margin: 2rem 0;
+        }
+
+        .ad-banner-bottom {
+            max-width: 300px;
+            height: 250px;
+            margin: 3rem auto 1rem;
+        }
+
+        /* الكروت والأدوات */
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .tool-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-card h2 span {
+            color: var(--primary);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #a0aec0;
+            font-weight: bold;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 1rem;
+            background: #171923;
+            border: 2px solid #2d3748;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* الأزرار */
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 135, 0.4);
+        }
+
+        /* منطقة ظهور النتائج */
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #1a202c;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            display: none; 
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-box h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .result-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* عداد التقييم */
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 1rem auto;
+            color: var(--secondary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .ad-banner-top { height: 60px; font-size: 0.75rem; }
+            .tool-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الجزء العلوي -->
+    <div class="hero">
+        <div class="logo">⚡ ClickPulse</div>
+        <p>الأداة السرية لصناع المحتوى لتوليد أفكار فيديوهات أسطورية وعناوين تجلب ملايين المشاهدات بضغطة زر واحدة!</p>
+    </div>
+
+    <!-- حاوية الأدوات والإعلانات -->
+    <div class="container">
+
+        <!-- 📢 الإعلان الأول -->
+        <div class="ad-space ad-banner-top">
+            مساحة إعلانية علوية (ضع كود الإعلان هنا - المقاس المفضّل: 728x90)
+        </div>
+
+        <!-- الأداة الأولى: مولد الأفكار -->
+        <div class="tool-card">
+            <h2>🔮 <span>الأداة الأولى:</span> مولد الأفكار الفيرال (Viral)</h2>
+            <label for="content-type">اختر مجال قناتك أو محتواك:</label>
+            <select id="content-type">
+                <option value="gaming">🎮 جيمنج / ألعاب (Minecraft, الـخ)</option>
+                <option value="anime">🍿 أنمي ومسلسلات</option>
+                <option value="coding">💻 البرمجة وتقنية المواقع</option>
+                <option value="ai">🤖 الذكاء الاصطناعي والمستقبل</option>
+                <option value="business">💰 التجارة الإلكترونية والعمل الحر</option>
+                <option value="sports">🥊 الرياضة والفنون القتالية (Boxing, Jiu-Jitsu)</option>
+                <option value="documentary">🌍 وثائقيات، غموض ومعلومات عامة</option>
+                <option value="cooking">🍔 الطبخ وتقييم الأكل والمطاعم</option>
+            </select>
+            
+            <button class="btn" onclick="generateIdea()">توليد فكرة وعنوان أسطوري ✨</button>
+
+            <!-- صندوق النتيجة -->
+            <div id="idea-result" class="result-box">
+                <h4>💡 الفكرة والمظهر المقترح للفيديو:</h4>
+                <p id="idea-text" class="result-text"></p>
+            </div>
+        </div>
+
+        <!-- 📢 الإعلان الثاني -->
+        <div class="ad-space ad-banner-middle">
+            مساحة إعلانية منتصف الصفحة (ضع كود الإعلان هنا - مقاس متجاوب)
+        </div>
+
+        <!-- الأداة الثانية: فاحص العناوين -->
+        <div class="tool-card">
+            <h2>🔥 <span>الأداة الثانية:</span> فاحص قوة العنوان (Click-Rate)</h2>
+            <label for="title-input">اكتب عنوان الفيديو المقترح هنا:</label>
+            <input type="text" id="title-input" placeholder="مثال: سر خطير أخفاه المطورون عن الجميع في تحديث اليوم...">
+            
+            <button class="btn" style="background: linear-gradient(45deg, var(--secondary), #00bcff);" onclick="analyzeTitle()">افحص قوة الجذب للجمهور 🔍</button>
+
+            <!-- صندوق نتيجة الفحص -->
+            <div id="analysis-result" class="result-box" style="border-left-color: var(--secondary); text-align: center;">
+                <h4>نسبة نجاح العنوان وجذبه للناس:</h4>
+                <div id="score-display" class="score-circle">0%</div>
+                <p id="analysis-feedback" style="font-weight: bold;"></p>
+            </div>
+        </div>
+
+        <!-- 📢 الإعلان الثالث -->
+        <div class="ad-space ad-banner-bottom">
+            مساحة إعلانية سفلية<br>(المقاس المفضل: 300x250)
+        </div>
+
+    </div>
+
+    <!-- برمجة التفاعلات وقاعدة البيانات الموسعة -->
+    <script>
+        const database = {
+            gaming: [
+                "تحدي: لعبت أصعب مود في ماين كرافت لكن كل دقيقة اللعبة تصبح أسرع 10 مرات!",
+                "سر حظروني بسببه: كيف فزت بـ 50 جيم متتالي بدون أن أتحرك تقريباً!",
+                "بنيت أكبر إمبراطورية تحت الأرض في سيرفر المتابعين وسرقت أثمن ممتلكاتهم مجاناً!",
+                "تحديت محترف محلي في قتال وجهاً لوجه.. والنهاية صدمت الجميع!"
+            ],
+            anime: [
+                "ماذا لو اندمج عالم ون بيس مع الهجوم على العمالقة؟ سيناريو سري مرعب!",
+                "لماذا يعتبر هذا الأنمي المظلوم أفضل من 90% من الأنميات المشهورة حالياً؟",
+                "حاولت أعيش يوم كامل بجدول حياة البطل في أنمي واقعي.. النتيجة دمرتني!",
+                "ترتيب أقوى 10 شخصيات تستخدم الفنون القتالية في تاريخ الأنمي بدون قوى خارقة!"
+            ],
+            coding: [
+                "برمجت موقعاً احترافياً كاملاً في 10 دقائق فقط وبدون كتابة سطر كود واحد! (سر سحري)",
+                "أخطاء كارثية يقع فيها كل مبرمج مبتدئ تدمر حاسوبه وتمنعه من الحصول على وظيفة!",
+                "صنعت لعبة ثلاثية الأبعاد كاملة باستخدام هاتفي المحمول فقط.. النتيجة لا تصدق!",
+                "كيف تبدأ في عالم البرمجة من الصفر وتصنع أول تطبيق لك هذا الأسبوع مجاناً!"
+            ],
+            ai: [
+                "جربت أخطر ذكاء اصطناعي في العالم.. جعلته يدير حياتي ليوم كامل والنتيجة مرعبة!",
+                "أدوات ذكاء اصطناعي سرية ستجعلك تتفوق على 99% من الطلاب والموظفين فوراً!",
+                "هل سيسرق الذكاء الاصطناعي وظائفنا فعلياً؟ الحقيقة الصادمة التي لا يخبرك بها أحد!",
+                "جعلت الروبوت يصمم لي متجراً إلكترونياً وينشئ الإعلانات بدلاً مني.. هل ربحت؟"
+            ],
+            business: [
+                "بدأت متجر إلكتروني لبيع المنتجات بـ 10 دولارات فقط.. وهذا ما جنيته في أسبوع!",
+                "أسرار في علم النفس والتسويق تجعل الزبون يشتري منك فوراً وبدون تفكير!",
+                "كيف تبني براند وتطلق مشروعك الخاص على شوبيفاي وأنت في غرفتك وبدون رأس مال كبير!",
+                "تحدي العمل الحر: حاولت جني 100 دولار في 24 ساعة فقط من خدمات بسيطة!"
+            ],
+            sports: [
+                "تحليل أسطوري: كيف يفوز مقاتلو الـ Jiu-Jitsu على خصوم أضخم منهم بمرتين؟",
+                "تعلمت أقوى كومبو بوكسينغ وسأجربه ضد كيس الملاكمة لمدة 30 يوماً.. النتيجة صدمة!",
+                "أسرار الدفاع عن النفس التي قد تنقذ حياتك يوماً ما في الشارع (شرح عملي)",
+                "أخطاء شائعة في التكنيك تدمر مفاصلك أثناء التمرين.. كيف تتفاداها كالمحترفين!"
+            ],
+            documentary: [
+                "أغرب 5 أحداث تاريخية غامضة لم يجد لها العلماء تفسيراً منطقياً حتى اليوم!",
+                "ماذا يوجد في أعمق نقطة على كوكب الأرض؟ حقائق مرعبة ستجعلك تخاف من المحيط!",
+                "قصة الشخص الذكي الذي خدع أكبر شركات العالم بـ فكرة غبية جداً وصار مليارديراً!",
+                "ماذا يحدث لجسمك وعقلك إذا توقفت عن استخدام السوشيال ميديا لمدة 30 يوماً؟"
+            ],
+            cooking: [
+                "تحدي: جربت أغرب وأغلى الوجبات في أفخم مطاعم المدينة.. هل تستحق السعر؟",
+                "سر خلطة البرجر الأسطورية التي تنافس أشهر المطاعم العالمية.. صنعتها في غرفتي!",
+                "حاولت طبخ وجبة أنمي مشهورة في الواقع.. النتيجة كانت مفاجأة للجميع!",
+                "قيمت مطاعم الوجبات السريعة في منطقتي من الأسوأ إلى الأفضل (بدون مجاملة)!"
+            ]
+        };
+
+        function generateIdea() {
+            const type = document.getElementById('content-type').value;
+            const ideasList = database[type];
+            const randomIdea = ideasList[Math.floor(Math.random() * ideasList.length)];
+            const resultBox = document.getElementById('idea-result');
+            const resultText = document.getElementById('idea-text');
+            
+            resultText.innerText = randomIdea;
+            resultBox.style.display = 'block';
+        }
+
+        function analyzeTitle() {
+            const title = document.getElementById('title-input').value.trim();
+            const resultBox = document.getElementById('analysis-result');
+            const scoreDisplay = document.getElementById('score-display');
+            const feedback = document.getElementById('analysis-feedback');
+
+            if (title === "") {
+                alert("من فضلك اكتب عنواناً أولاً لكي نفحصه!");
+                return;
+            }
+
+            const strongWords = ["تحدي", "سر", "مات", "صدمة", "مليون", "مجاناً", "أصعب", "لن تصدق", "سري", "أول مرة", "هربت", "فزت", "خطير", "كارثية", "مرعبة", "الحقيقة"];
+            let score = 40;
+
+            if (title.length > 25) score += 15;
+            
+            strongWords.forEach(word => {
+                if (title.includes(word)) score += 15;
+            });
+
+            if (score > 100) score = 100;
+
+            scoreDisplay.innerText = score + "%";
+            resultBox.style.display = 'block';
+
+            if (score < 60) {
+                feedback.innerText = "⚠️ العنوان عادي جداً. أضف كلمات قوية وحماسية مثل (سر، تحدي، صدمة) لجذب الناس!";
+                feedback.style.color = "#ff0055";
+            } else if (score >= 60 && score < 85) {
+                feedback.innerText = "👍 عنوان جيد جداً وقابل للانتشار! يمكنك تحسينه بذكر تحدي أو رقم.";
+                feedback.style.color = "#60efff";
+            } else {
+                feedback.innerText = "🔥 عنوان أسطوري! نسبة النقر عليه ستكون خارقة، ارفع الفيديو فوراً!";
+                feedback.style.color = "#00ff87";
+            }
+        }
+    </script>
+</body>
+</html>
